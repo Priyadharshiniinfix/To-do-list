@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Focus Flow - A premium, interactive, and responsive To-Do List application to organize daily tasks, set priorities, track progress, and boost productivity.">
+    <meta name="keywords" content="Todo list, task manager, productivity app, focus flow, local storage todo, HTML5 CSS3 JavaScript">
+    <meta name="author" content="Focus Flow Team">
+    <title>Focus Flow | Smart Task Management</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-decorations">
+        <div class="circle circle-1"></div>
+        <div class="circle circle-2"></div>
+        <div class="circle circle-3"></div>
+    </div>
+
+    <main class="app-wrapper">
+        <div class="app-card">
+            <!-- App Header -->
+            <header class="app-header">
+                <div class="header-main">
+                    <div class="logo-area">
+                        <div class="logo-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="9 11 12 14 22 4"></polyline>
+                                <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <h1>Focus Flow</h1>
+                            <p class="tagline">Track. Optimize. Achieve.</p>
+                        </div>
+                    </div>
+                    <div class="date-widget" id="current-date">
+                        <span class="day-name">Loading...</span>
+                        <span class="date-detail">...</span>
+                    </div>
+                </div>
+
+                <!-- Progress Dashboard -->
+                <div class="progress-container">
+                    <div class="progress-header">
+                        <span class="progress-title">Daily Progress</span>
+                        <span class="progress-percentage" id="progress-percent">0%</span>
+                    </div>
+                    <div class="progress-bar-bg">
+                        <div class="progress-bar-fill" id="progress-fill" style="width: 0%;"></div>
+                    </div>
+                    <div class="progress-subtext" id="progress-stats">0 of 0 tasks completed</div>
+                </div>
+            </header>
+
+            <!-- Task Input Form -->
+            <section class="input-section">
+                <form id="todo-form" class="todo-form" novalidate>
+                    <div class="input-group-row">
+                        <div class="input-text-wrapper">
+                            <input 
+                                type="text" 
+                                id="todo-input" 
+                                class="todo-input" 
+                                placeholder="What needs to be done today?" 
+                                aria-label="Task content"
+                                autocomplete="off"
+                                required
+                            >
+                            <span class="input-focus-line"></span>
+                        </div>
+                        <button type="submit" id="add-btn" class="btn-primary" aria-label="Add task">
+                            <span class="btn-text">Add</span>
+                            <svg class="btn-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="12" y1="5" x2="12" y2="19"></line>
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="input-options-row">
+                        <!-- Category Selector -->
+                        <div class="custom-select-wrapper">
+                            <label for="todo-category" class="select-label">Category</label>
+                            <div class="select-container">
+                                <svg class="select-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+                                </svg>
+                                <select id="todo-category" class="form-select">
+                                    <option value="personal">Personal</option>
+                                    <option value="work" selected>Work</option>
+                                    <option value="shopping">Shopping</option>
+                                    <option value="health">Health</option>
+                                    <option value="finance">Finance</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Priority Selector -->
+                        <div class="custom-select-wrapper">
+                            <label for="todo-priority" class="select-label">Priority</label>
+                            <div class="select-container">
+                                <svg class="select-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <polygon points="12 2 2 22 22 22"></polygon>
+                                    <line x1="12" y1="9" x2="12" y2="13"></line>
+                                    <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                                </svg>
+                                <select id="todo-priority" class="form-select">
+                                    <option value="low">Low</option>
+                                    <option value="medium" selected>Medium</option>
+                                    <option value="high">High</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Due Date -->
+                        <div class="custom-select-wrapper">
+                            <label for="todo-date" class="select-label">Due Date</label>
+                            <div class="select-container">
+                                <svg class="select-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                                    <line x1="16" y1="2" x2="16" y2="6"></line>
+                                    <line x1="8" y1="2" x2="8" y2="6"></line>
+                                    <line x1="3" y1="10" x2="21" y2="10"></line>
+                                </svg>
+                                <input type="date" id="todo-date" class="form-select form-date">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-feedback" id="form-error"></div>
+                </form>
+            </section>
+
+            <!-- Filters, Search & Sort Panel -->
+            <section class="control-panel">
+                <div class="search-wrapper">
+                    <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                    <input type="text" id="search-input" class="search-input" placeholder="Search tasks..." aria-label="Search tasks">
+                </div>
+
+                <div class="filters-and-sort">
+                    <div class="filter-tabs" role="tablist">
+                        <button class="filter-tab active" id="filter-all" data-filter="all" role="tab" aria-selected="true">All</button>
+                        <button class="filter-tab" id="filter-active" data-filter="active" role="tab" aria-selected="false">Active</button>
+                        <button class="filter-tab" id="filter-completed" data-filter="completed" role="tab" aria-selected="false">Completed</button>
+                    </div>
+
+                    <div class="sort-wrapper">
+                        <select id="sort-select" class="sort-select" aria-label="Sort tasks">
+                            <option value="newest">Newest First</option>
+                            <option value="oldest">Oldest First</option>
+                            <option value="priority">High Priority First</option>
+                            <option value="due-date">Due Date First</option>
+                        </select>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tasks Listing Area -->
+            <section class="list-section">
+                <!-- Empty State -->
+                <div class="empty-state" id="empty-state">
+                    <div class="empty-illustration">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <line x1="12" y1="8" x2="12" y2="12"></line>
+                            <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                        </svg>
+                    </div>
+                    <h3>No Tasks Found</h3>
+                    <p>Add your first task above to get started with Focus Flow.</p>
+                </div>
+
+                <!-- Todo List -->
+                <ul class="todo-list" id="todo-list">
+                    <!-- Task items will be inserted dynamically here -->
+                </ul>
+            </section>
+
+            <!-- Dashboard Footer Summary -->
+            <footer class="app-footer">
+                <div class="footer-stats">
+                    <span id="tasks-count">0 items left</span>
+                </div>
+                <div class="footer-actions">
+                    <button id="clear-completed-btn" class="btn-text-danger" disabled>
+                        <span>Clear Completed</span>
+                    </button>
+                </div>
+            </footer>
+        </div>
+    </main>
+
+    <!-- Project Script -->
+    <script src="app.js"></script>
+</body>
+</html>
